@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-form">
+    <h2>Edit Food Item</h2>
+    <form method="POST" enctype="multipart/form-data">
+        <label>Food Name</label>
+        <input type="text" name="name" value="{{ food.name }}" required>
+        
+        <label>Quantity</label>
+        <input type="text" name="quantity" value="{{ food.quantity }}" required>
+        
+        <label>Expiry Time</label>
+        <input type="text" name="expiry" value="{{ food.expiry_time }}" required>
+        
+        <label>Pickup Location</label>
+        <input type="text" name="location" value="{{ food.location }}" required>
+        
+        <label>Update Image (Optional)</label>
+        <input type="file" name="image" accept="image/*">
+        
+        <button type="submit" class="btn">Update Food</button>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-outline" style="display:block; text-align:center; margin-top:10px; border:none;">Cancel</a>
+    </form>
+</div>
+{% endblock %}

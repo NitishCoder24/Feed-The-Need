@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-form">
+    <h2>Register</h2>
+    <form method="POST">
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <input type="text" name="contact" placeholder="Contact Number" required>
+        <div style="display: flex; gap: 5px; margin-bottom: 15px;">
+            <input type="text" id="regLocation" name="location" placeholder="Address / Location" required style="margin:0;">
+            <button type="button" onclick="getRegLocation()" style="width: 50px; cursor: pointer;">📍</button>
+        </div>
+        
+        <label>I am a:</label>
+        <select name="role">
+            <option value="restaurant">Restaurant</option>
+            <option value="ngo">NGO / Individual</option>
+             
+              <option value="Donor">Donor</option>
+        </select>
+        
+        <button type="submit" class="btn">Register</button>
+    </form>
+    <p>Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+</div>
+
+<script>
+function getRegLocation() {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function(position) {
+            document.getElementById("regLocation").value = "Lat: " + position.coords.latitude + ", Long: " + position.coords.longitude;
+        });
+    }
+}
+</script>
+{% endblock %}

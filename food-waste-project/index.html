@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+    <h1>Stop Food Waste, Feed the Needy</h1>
+    <p>Connect restaurants with extra food to NGOs and people in need.</p>
+    <div class="hero-btns">
+        <a href="{{ url_for('register') }}" class="btn">Get Started</a>
+        <a href="{{ url_for('food_list') }}" class="btn btn-outline">View Food</a>
+    </div>
+</div>
+{% endblock %}

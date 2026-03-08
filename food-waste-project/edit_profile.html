@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-form">
+    <h2>Edit Profile</h2>
+    <form method="POST">
+        <label>Username</label>
+        <input type="text" name="username" value="{{ current_user.username }}" required>
+        
+        <label>Contact Details</label>
+        <input type="text" name="contact" value="{{ current_user.contact_details or '' }}" placeholder="Phone / Email">
+        
+        <label>Location</label>
+        <div style="display: flex; gap: 10px;">
+            <input type="text" id="locationInput" name="location" value="{{ current_user.location }}" required style="margin: 0;">
+            <button type="button" onclick="getLocation()" class="btn-sm" style="background: var(--secondary-color); color: white; border: none; cursor: pointer;">📍 Get Location</button>
+        </div>
+        <br>
+        
+        <button type="submit" class="btn">Save Changes</button>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-outline" style="display:block; text-align:center; margin-top:10px; border:none;">Cancel</a>
+    </form>
+</div>
+
+<script>
+function getLocation() {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function(position) {
+            document.getElementById("locationInput").value = "Lat: " + position.coords.latitude + ", Long: " + position.coords.longitude;
+        }, function() { alert("Unable to retrieve location."); });
+    } else { alert("Geolocation is not supported by this browser."); }
+}
+</script>
+{% endblock %}
